@@ -11,10 +11,19 @@ export default function Page() {
   const allPosts = getBlogPosts()
     .slice()
     .sort((a, b) => {
-      const left = new Date(a.pushedAt ?? a.metadata.publishedAt).getTime();
-      const right = new Date(b.pushedAt ?? b.metadata.publishedAt).getTime();
+      const left = new Date(a.metadata.publishedAt).getTime();
+      const right = new Date(b.metadata.publishedAt).getTime();
       return right - left;
-    });
+    })
+    .map(({ slug, metadata, topics }) => ({
+      slug,
+      metadata: {
+        title: metadata.title,
+        publishedAt: metadata.publishedAt,
+        summary: metadata.summary,
+      },
+      topics,
+    }));
 
   return <BlogClient posts={allPosts} />
 }

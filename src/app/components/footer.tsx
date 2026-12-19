@@ -1,7 +1,6 @@
-import { Box, Flex, Grid, Icon, Link, Text } from "@chakra-ui/react";
 import { FaEnvelope, FaGithub, FaLinkedin, FaUserTie } from "react-icons/fa";
 import { RiGlobalLine } from "react-icons/ri";
-import NextLink from "next/link";
+import Link from "next/link";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/moeidheidari", icon: FaGithub },
@@ -12,117 +11,59 @@ const socialLinks = [
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
+  { label: "Writing", href: "/blog" },
   { label: "Publications", href: "/publications" },
   { label: "Mentorship", href: "/mentorship" },
-  { label: "Open Source", href: "/opensource" },
+  { label: "Open source", href: "/opensource" },
 ];
 
 export default function Footer() {
   return (
-    <footer>
-      <Box
-        borderTopWidth="1px"
-        pt={8}
-        mt={4}
-        style={{ borderColor: "var(--border-color)" }}
-      >
-        <Grid
-          templateColumns={{ base: "1fr", sm: "1fr 1fr", md: "2fr 1fr 1fr" }}
-          gap={{ base: 8, md: 10 }}
-          mb={8}
-        >
-          {/* Identity */}
-          <Box>
-            <Text fontWeight="semibold" fontSize="md" mb={1}>
-              Moeid Heidari
-            </Text>
-            <Text fontSize="sm" style={{ color: "var(--fg-muted)" }}>
-              Senior Platform Engineer
-            </Text>
-            <Text fontSize="sm" style={{ color: "var(--fg-muted)" }} mb={3}>
-              @ Volvo Cars
-            </Text>
-            <Link
-              href="https://moeidheidari.com"
-              target="_blank"
-              rel="noreferrer"
-              fontSize="sm"
-              style={{ color: "var(--fg-muted)", textDecoration: "none" }}
-              _hover={{ textDecoration: "underline" }}
-            >
-              <Flex align="center" gap={1}>
-                <Icon boxSize={3.5}><RiGlobalLine /></Icon>
-                moeidheidari.com
-              </Flex>
-            </Link>
-          </Box>
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div className="footer-identity">
+          <p className="footer-name">Moeid Heidari</p>
+          <p className="footer-description">
+            Senior Platform Engineer<br />
+            Cloud-native infrastructure, open source, and thoughtful engineering.
+          </p>
+          <a className="footer-link" href="https://moeidheidari.com" target="_blank" rel="noreferrer">
+            <RiGlobalLine aria-hidden="true" /> moeidheidari.com
+          </a>
+        </div>
 
-          {/* Connect */}
-          <Box>
-            <Text
-              fontSize="xs"
-              fontWeight="semibold"
-              mb={3}
-              style={{ color: "var(--fg-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}
-            >
-              Connect
-            </Text>
-            <Flex direction="column" gap={2}>
-              {socialLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                  fontSize="sm"
-                  style={{ textDecoration: "none" }}
-                  _hover={{ textDecoration: "underline" }}
-                >
-                  <Flex align="center" gap={2}>
-                    <Icon boxSize={3.5}><link.icon /></Icon>
-                    {link.label}
-                  </Flex>
-                </Link>
-              ))}
-            </Flex>
-          </Box>
+        <nav aria-label="Connect">
+          <p className="footer-heading">Connect</p>
+          <div className="footer-links">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                className="footer-link"
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+              >
+                <link.icon aria-hidden="true" /> {link.label}
+              </a>
+            ))}
+          </div>
+        </nav>
 
-          {/* Navigate */}
-          <Box>
-            <Text
-              fontSize="xs"
-              fontWeight="semibold"
-              mb={3}
-              style={{ color: "var(--fg-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}
-            >
-              Navigate
-            </Text>
-            <Flex direction="column" gap={2}>
-              {navLinks.map((link) => (
-                <NextLink key={link.label} href={link.href} style={{ fontSize: "0.875rem", textDecoration: "none" }}>
-                  <Text
-                    fontSize="sm"
-                    _hover={{ textDecoration: "underline" }}
-                  >
-                    {link.label}
-                  </Text>
-                </NextLink>
-              ))}
-            </Flex>
-          </Box>
-        </Grid>
+        <nav aria-label="Footer navigation">
+          <p className="footer-heading">Navigate</p>
+          <div className="footer-links">
+            {navLinks.map((link) => (
+              <Link key={link.href} className="footer-link" href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </div>
 
-        <Box
-          borderTopWidth="1px"
-          pt={4}
-          style={{ borderColor: "var(--border-color)" }}
-        >
-          <Text fontSize="xs" style={{ color: "var(--fg-muted)" }}>
-            © {new Date().getFullYear()} Moeid Heidari. All rights reserved.
-          </Text>
-        </Box>
-      </Box>
+      <div className="footer-bottom">
+        © {new Date().getFullYear()} Moeid Heidari. All rights reserved.
+      </div>
     </footer>
   );
 }

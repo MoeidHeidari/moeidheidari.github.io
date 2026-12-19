@@ -22,7 +22,6 @@ type BlogPost = {
     publishedAt: string;
     summary: string;
   };
-  pushedAt?: string;
   topics: string[];
 };
 
@@ -95,11 +94,17 @@ export default function BlogClient({ posts }: BlogClientProps) {
   return (
     <section>
       <Flex direction="column" gap={{ base: 5, md: 6 }}>
-        <Heading size={{ base: "2xl", md: "3xl" }}>My Blog</Heading>
+        <Box>
+          <Text className="section-eyebrow" mb={2}>Notes & ideas</Text>
+          <Heading as="h1" size={{ base: "2xl", md: "3xl" }}>Writing</Heading>
+          <Text mt={3} style={{ color: "var(--fg-muted)" }}>
+            Articles on platform engineering, software, and the ideas behind them.
+          </Text>
+        </Box>
 
-        <Grid templateColumns={{ base: "1fr", md: "180px 1fr" }} gap={{ base: 6, md: 10 }} alignItems="start">
+        <Grid templateColumns={{ base: "minmax(0, 1fr)", md: "180px minmax(0, 1fr)" }} gap={{ base: 6, md: 10 }} alignItems="start">
           {/* Left: Topics sidebar */}
-          <Box>
+          <Box minW={0}>
             <Text
               fontSize="xs"
               fontWeight="semibold"
@@ -108,11 +113,13 @@ export default function BlogClient({ posts }: BlogClientProps) {
             >
               Topics
             </Text>
-            <Flex direction="column" gap={1}>
+            <Flex direction={{ base: "row", md: "column" }} gap={1} overflowX={{ base: "auto", md: "visible" }} pb={{ base: 2, md: 0 }}>
               <Button
                 size="sm"
                 variant={selectedTopic === null ? "solid" : "ghost"}
                 justifyContent="flex-start"
+                flexShrink={0}
+                aria-pressed={selectedTopic === null}
                 onClick={() => { setSelectedTopic(null); setPage(1); }}
               >
                 All posts
@@ -123,6 +130,8 @@ export default function BlogClient({ posts }: BlogClientProps) {
                   size="sm"
                   variant={selectedTopic === topic ? "solid" : "ghost"}
                   justifyContent="flex-start"
+                  flexShrink={0}
+                  aria-pressed={selectedTopic === topic}
                   onClick={() => handleTopicClick(topic)}
                 >
                   {topic}
@@ -132,8 +141,8 @@ export default function BlogClient({ posts }: BlogClientProps) {
           </Box>
 
           {/* Right: Main content */}
-          <Flex direction="column" gap={8}>
-            <Box>
+          <Flex direction="column" gap={8} minW={0}>
+            {!isFiltered && newestPosts.length > 0 && <Box>
               <Heading size="md" mb={4}>Newest posts</Heading>
               <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={3}>
                 {newestPosts.map((post) => (
@@ -142,12 +151,12 @@ export default function BlogClient({ posts }: BlogClientProps) {
                     slug={post.slug}
                     title={post.metadata.title}
                     summary={post.metadata.summary}
-                    publishedAt={post.pushedAt ?? post.metadata.publishedAt}
+                    publishedAt={post.metadata.publishedAt}
                     topics={post.topics}
                   />
                 ))}
               </Grid>
-            </Box>
+            </Box>}
 
             <Box>
               <Flex justify="space-between" align={{ base: "flex-start", md: "center" }} direction={{ base: "column", md: "row" }} gap={3} mb={4}>
@@ -160,34 +169,37 @@ export default function BlogClient({ posts }: BlogClientProps) {
                       setPage(1);
                     }}
                     placeholder="Search articles"
+                    aria-label="Search articles"
                   />
                 </Flex>
               </Flex>
 
-              <Box w="full" borderWidth="1px" borderRadius="md" overflow="hidden" style={{ borderColor: 'var(--border-color)' }}>
+              <Box w="full" borderWidth="1px" borderRadius="md" overflow="hidden" className="article-table" style={{ borderColor: 'var(--border-color)' }}>
                 <Table.Root variant="line" size="sm" width="100%" minWidth="100%" tableLayout="fixed">
                   <Table.Header>
                     <Table.Row w="full">
-                      <Table.ColumnHeader w={{ base: "50%", md: "40%" }}>Title</Table.ColumnHeader>
-                      <Table.ColumnHeader w={{ base: "25%", md: "15%" }}>Published</Table.ColumnHeader>
-                      <Table.ColumnHeader w={{ base: "25%", md: "30%" }}>Topics</Table.ColumnHeader>
+                      <Table.ColumnHeader w={{ base: "65%", md: "40%" }}>Title</Table.ColumnHeader>
+                      <Table.ColumnHeader w={{ base: "35%", md: "15%" }}>Published</Table.ColumnHeader>
+                      <Table.ColumnHeader w="30%" display={{ base: "none", md: "table-cell" }}>Topics</Table.ColumnHeader>
                       <Table.ColumnHeader w={{ base: "0%", md: "15%" }} textAlign="right" display={{ base: "none", md: "table-cell" }}>Action</Table.ColumnHeader>
                     </Table.Row>
                   </Table.Header>
                   <Table.Body>
                     {paginatedPosts.map((post) => (
                       <Table.Row w="full" key={post.slug}>
-                        <Table.Cell w={{ base: "50%", md: "40%" }}>
-                          <Text fontWeight="medium" title={post.metadata.title} overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap" fontSize="sm" maxW="100%">
-                            {post.metadata.title}
+                        <Table.Cell w={{ base: "65%", md: "40%" }}>
+                          <Text fontWeight="medium" fontSize="sm">
+                            <NextLink href={`/blog/${post.slug}`} className="post-title">
+                              {post.metadata.title}
+                            </NextLink>
                           </Text>
                         </Table.Cell>
-                        <Table.Cell w={{ base: "25%", md: "15%" }}>
-                          <Text overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap" fontSize="sm">
-                            {formatDate(post.pushedAt ?? post.metadata.publishedAt)}
+                        <Table.Cell w={{ base: "35%", md: "15%" }}>
+                          <Text fontSize="sm">
+                            {formatDate(post.metadata.publishedAt)}
                           </Text>
                         </Table.Cell>
-                        <Table.Cell w={{ base: "25%", md: "30%" }}>
+                        <Table.Cell w="30%" display={{ base: "none", md: "table-cell" }}>
                           <Flex gap={0.5} wrap="wrap">
                             {post.topics.map((t) => <TopicBadge key={t} label={t} />)}
                           </Flex>
@@ -202,6 +214,12 @@ export default function BlogClient({ posts }: BlogClientProps) {
                   </Table.Body>
                 </Table.Root>
               </Box>
+
+              {paginatedPosts.length === 0 && (
+                <Text mt={4} fontSize="sm" style={{ color: "var(--fg-muted)" }}>
+                  {isFiltered ? "No articles match your search." : "No additional articles yet."}
+                </Text>
+              )}
 
               {totalPages > 1 && (
                 <Flex justify="space-between" align="center" mt={4}>

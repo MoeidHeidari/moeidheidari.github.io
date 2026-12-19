@@ -1,0 +1,164 @@
+---
+title: 'The AI Sandbox: Why Secure Code Starts With Containment'
+publishedAt: '2026-10-28'
+summary: 'AI coding agents need isolated environments and independent verification to limit the impact of mistakes and malicious instructions.'
+topics: 'AI, Security, Software Engineering'
+---
+
+Originally published in [The Engineering Edge on LinkedIn](https://www.linkedin.com/pulse/ai-sandbox-why-secure-code-starts-containment-moeid-heidari-aoxde/).
+
+AI coding agents are changing how we build software. They can explore repositories, modify multiple files, install dependencies, execute commands, run tests, and even interact with external services.
+
+This creates an important engineering question:
+
+What happens when an AI agent makes a mistake, follows malicious instructions, or executes code that should never have been trusted?
+
+The answer should not depend on hoping the model gets everything right. It should depend on how we design the environment in which it operates.
+
+## The problem is bigger than generated code
+
+When we discuss AI security, we often focus on the quality of generated code. We ask whether the code contains vulnerabilities, whether the model follows secure coding practices, and whether tests pass.
+
+These questions matter, but they address only part of the problem.
+
+An AI agent can generate apparently correct code while still creating security risks through its actions. It might execute an unsafe script, introduce a vulnerable dependency, expose sensitive information, modify an unrelated file, or follow malicious instructions hidden in a repository issue or documentation page.
+
+The risk becomes more significant when the agent operates with the same permissions as the developer.
+
+If an agent can access SSH keys, cloud credentials, private repositories, local configuration files, or production systems, a single mistake can have consequences far beyond the code it was asked to write.
+
+We should therefore think about AI security in two dimensions:
+
+- Preventing vulnerabilities: Make the code as secure, reliable, and maintainable as possible.
+- Limiting the impact of failures: Ensure the agent cannot access or damage resources beyond its authorized scope.
+
+We need both.
+
+## Why a sandbox is essential
+
+A sandbox provides an isolated and restricted environment in which an AI agent can perform its work.
+
+Instead of giving an agent unrestricted access to a developer's machine or infrastructure, we give it a controlled workspace with explicitly defined capabilities.
+
+For example, an agent working on a Go service might be allowed to:
+
+- Read and modify files inside the assigned repository.
+- Run Go tests, formatting tools, and static analysis.
+- Install approved dependencies when necessary.
+- Execute builds and inspect their output.
+- Access only the network resources required for the task.
+
+At the same time, it should be prevented from reading unrelated files, accessing production credentials, modifying host-level configuration, or communicating with arbitrary external systems.
+
+The objective is not to prevent the agent from being productive. It is to give it enough freedom to complete its task without giving it unnecessary authority.
+
+OpenAI's engineering documentation describes this principle through isolated execution environments, restricted network access, and separation of application credentials from agent-executed code.
+
+Reference: [OpenAI Sandbox Security](https://developers.openai.com/api/docs/guides/agents-api/environments/security)
+
+## Treat the agent as untrusted, even when it is useful
+
+An AI agent does not need malicious intent to cause damage. It only needs to make a wrong decision while holding excessive permissions.
+
+Consider a simple scenario.
+
+You ask an agent to update a dependency and run the test suite. During the process, it executes a script from a dependency that attempts to access environment variables and send information to an external endpoint.
+
+If the agent runs directly on your workstation with access to your credentials and unrestricted network connectivity, the potential damage extends beyond the repository.
+
+If it runs inside a properly isolated sandbox with no sensitive credentials, restricted filesystem access, and controlled network egress, the same attempt has a much smaller opportunity to succeed.
+
+This is the fundamental benefit of containment: security should not depend entirely on predicting every mistake the agent might make.
+
+The same principle applies to prompt injection. Instructions embedded in source files, issues, documentation, or other external content can influence an agent's decisions. Strong instructions and model safeguards are useful, but they cannot replace technical access controls.
+
+## What a secure AI development environment should include
+
+A sandbox is a foundation, not a complete security strategy. A robust implementation should combine several independent controls.
+
+### 1. Filesystem isolation
+
+Restrict the agent to the workspace it needs. Avoid mounting the developer's home directory, SSH keys, cloud configuration, or unrelated repositories unless there is a specific and justified requirement.
+
+### 2. Least privilege
+
+Give the agent only the permissions necessary for its current task. A code-generation task should not automatically inherit deployment permissions, administrator privileges, or access to production infrastructure.
+
+### 3. Network restrictions
+
+Disable network access by default when it is unnecessary. When connectivity is required, allow only approved destinations and consider a controlled proxy for external requests.
+
+Network restrictions are particularly important because reading sensitive data is only part of the threat. An agent must also be prevented from transmitting that data to unauthorized destinations.
+
+### 4. Credential separation
+
+Keep long-lived credentials outside the execution environment. Use short-lived, narrowly scoped credentials when access is necessary, and avoid exposing application-level secrets directly to generated code.
+
+A sandbox that contains unrestricted credentials is not a meaningful security boundary.
+
+### 5. Resource limits and disposable environments
+
+Limit CPU, memory, disk usage, process creation, and execution time. Use disposable workspaces where practical, especially for untrusted repositories, unfamiliar dependencies, or high-risk tasks.
+
+### 6. Independent verification
+
+Do not assume that code is secure because the agent says it is finished or its tests pass.
+
+Run automated tests, static analysis, dependency and secret scanning, and security checks independently. Require human approval for sensitive operations such as production deployments, destructive changes, and privileged access.
+
+These controls should reinforce one another. If one layer fails, the remaining layers should still reduce the likelihood and impact of a security incident.
+
+## Writing the most secure code possible
+
+Sandboxing does not make insecure code acceptable. It gives us another layer of protection while we work to improve the code itself.
+
+AI-generated changes should go through the same engineering discipline as changes written by humans.
+
+That means validating inputs, enforcing authorization on the server, using parameterized database queries, handling secrets correctly, avoiding unsafe deserialization, checking dependencies, and testing failure scenarios.
+
+It also means following the project's architectural conventions and engineering standards rather than allowing every generated change to introduce its own patterns.
+
+Security checks should be automated wherever possible. Formatting, linting, static analysis, tests, dependency scanning, and policy checks can catch many problems before a change is merged.
+
+However, no single tool can prove that code is completely secure. The goal is to reduce vulnerabilities systematically, verify important assumptions, and make unsafe changes harder to introduce.
+
+The strongest approach combines secure coding practices, automated verification, code review, and runtime isolation.
+
+## The bigger picture: AI needs engineering boundaries
+
+As AI agents become more capable, the temptation will be to grant them more autonomy. That can be valuable, but autonomy without boundaries creates unnecessary risk.
+
+A mature AI development workflow should define three things clearly:
+
+- What can the agent do? Define the tools, files, commands, and services it is allowed to use.
+- Where can it operate? Enforce the boundary around its filesystem, processes, network, and credentials.
+- How do we verify the result? Independently validate its code and require approval for consequential actions.
+
+These questions are as important as the model we choose or the quality of the prompt we write.
+
+The future of AI-assisted engineering should not be about trusting models blindly or requiring a developer to approve every harmless action. It should be about designing environments where agents can work efficiently within enforceable limits.
+
+That is how we can increase autonomy without sacrificing security.
+
+## An idea worth exploring
+
+I've been thinking about the role of isolated execution environments in AI-assisted development and the importance of building security into the workflow rather than treating it as an afterthought.
+
+I came across this CoIdea discussion about an AI Agent Sandbox, which explores the idea of a dedicated sandbox for AI agents:
+
+https://coidea.co/ideas/2395d62c-3107-4e3a-a925-766815d454fa/ai-agent-sandbox
+
+I believe this is an important area for further engineering discussion, particularly as coding agents gain broader access to repositories, tools, and execution environments.
+
+My takeaway: We should aim to generate the most secure code possible, but we should never assume that the code, the agent, or the instructions it encounters will always be trustworthy. Build secure code. Enforce strict boundaries. Verify independently. Design for failure.
+
+That is the engineering mindset AI-assisted development needs.
+
+## References and Further Reading
+
+- [OpenAI — Sandbox Security](https://developers.openai.com/api/docs/guides/agents-api/environments/security): Practical guidance on isolating workloads, restricting network access, and protecting credentials when running AI-generated code.
+- [OWASP — AI Agent and MCP Security](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/): Covers sandboxing, isolation, prompt injection, network egress restrictions, and why permission prompts alone are not sufficient security boundaries.
+- [OpenAI — Sandbox Agents](https://developers.openai.com/api/docs/guides/agents/sandboxes): Explains how isolated execution environments provide agents with filesystems, shells, packages, and controlled access to external systems.
+- [NIST — Secure Software Development Framework (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final): A foundational framework for integrating security throughout the software development lifecycle, reducing vulnerabilities, and improving software security practices.
+- [Microsoft — AI Agent Shared Responsibility Model](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai-agent): Discusses agent-specific security risks, including prompt injection, excessive permissions, and the need to control high-impact actions.
+- [CoIdea — AI Agent Sandbox](https://coidea.co/ideas/2395d62c-3107-4e3a-a925-766815d454fa/ai-agent-sandbox): A community discussion exploring the idea of a dedicated sandbox for AI agents.

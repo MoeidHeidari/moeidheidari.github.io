@@ -42,14 +42,12 @@ function getMDXData(dir: string) {
   return mdxFiles.map((file) => {
     const absolutePath = path.join(dir, file)
     let { metadata, content } = readMDXFile(absolutePath)
-    const fileStats = fs.statSync(absolutePath)
     let slug = path.basename(file, path.extname(file))
 
     return {
       metadata,
       slug,
       content,
-      pushedAt: fileStats.mtime.toISOString(),
       topics: (metadata.topics ?? '')
         .split(',')
         .map((t) => t.trim())

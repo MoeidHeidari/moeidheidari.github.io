@@ -1,0 +1,636 @@
+---
+title: 'Technical Debt in the Age of AI: The Hidden Cost of Moving Faster'
+publishedAt: '2026-12-19'
+summary: 'The illusion of productivity, the economics of engineering debt, and the responsibility of building sustainable software in the age of AI.'
+topics: 'AI, Software Engineering, Technical Debt'
+---
+
+Originally published in [The Engineering Edge on LinkedIn](https://www.linkedin.com/pulse/technical-debt-age-ai-hidden-cost-moving-faster-moeid-heidari-j5l1f/).
+
+### The illusion of productivity, the economics of engineering debt, and the responsibility of building sustainable software in the age of AI.
+
+## Introduction: Buy Now, Pay Later
+
+Consider financial services such as Klarna, Affirm, and Afterpay, which popularized Buy Now, Pay Later (BNPL).
+
+These services let consumers access purchasing power today while spreading the financial obligation across future payments.
+
+The transaction may take seconds, while repayment may take months.
+
+I believe this provides an interesting analogy for what is happening in software engineering today.
+
+Artificial intelligence has significantly reduced the time and effort required to generate software. Engineers can produce implementations, infrastructure configurations, tests, documentation, and architectural proposals within minutes.
+
+However, the cost of generating software and the cost of owning software are fundamentally different.
+
+When faster implementation comes at the expense of architectural integrity, security, maintainability, or meaningful validation, we are not necessarily eliminating engineering costs.
+
+We may simply be borrowing engineering capacity from the future.
+
+And unlike many financial credit arrangements, the repayment terms are not always predictable.
+
+This is where Technical Debt becomes particularly important.
+
+## 1. Technical Debt Is More Than Bad Code
+
+Technical Debt is frequently associated with duplicated code, poor implementations, or insufficient refactoring.
+
+However, its scope extends far beyond source code.
+
+Technical Debt can be understood as the future engineering cost, complexity, or risk resulting from technical decisions, compromises, omissions, or evolving system conditions that remain unaddressed.
+
+It can originate anywhere within a software system:
+
+- Outdated dependencies and unsupported frameworks
+- Unnecessary dependencies and abstractions
+- Unresolved security vulnerabilities
+- Incomplete or outdated documentation
+- Poor code quality and excessive coupling
+- Performance bottlenecks
+- Scalability limitations
+- Insufficient or ineffective test coverage
+- Missing Integration and End-to-End tests
+- Inadequate observability and monitoring
+- Infrastructure misconfigurations
+- Manual operational processes
+- Undocumented architectural decisions
+- Insufficient disaster recovery and resilience mechanisms
+
+Not every defect, vulnerability, or imperfection constitutes Technical Debt. What makes it debt is the additional future cost or risk associated with leaving it unresolved.
+
+Unlike many conventional bugs, Technical Debt may not produce an immediately observable failure.
+
+A system can operate successfully today while gradually becoming more expensive, fragile, and difficult to evolve.
+
+The absence of visible failures should not be confused with the absence of engineering debt.
+
+## 2. The Economics of Technical Debt
+
+The financial analogy behind Technical Debt provides a useful framework for understanding its consequences.
+
+When an organization borrows money, it gains access to resources today in exchange for future financial obligations.
+
+When an engineering team deliberately postpones necessary technical work, it can gain immediate delivery capacity in exchange for future engineering obligations.
+
+Several financial concepts can help explain this relationship.
+
+### Principal: The Original Debt
+
+In finance, the principal represents the original amount borrowed.
+
+In software engineering, the principal represents the effort and resources required to resolve the underlying technical problem.
+
+For example, upgrading an outdated dependency might initially require only two hours of engineering effort.
+
+Those two hours represent an estimate of the initial principal.
+
+However, unlike the principal of a conventional loan, the remediation cost of Technical Debt is not necessarily fixed. It can change as the system evolves.
+
+### Interest: The Cost of Carrying Debt
+
+Financial interest represents the cost of borrowing money.
+
+Technical Debt interest represents the additional engineering and operational costs incurred while the underlying problem remains unresolved.
+
+These costs can include:
+
+- Increased development time
+- Additional debugging and troubleshooting
+- More complex testing requirements
+- Higher maintenance costs
+- Operational inefficiencies
+- Reduced engineering productivity
+- Additional security and reliability risks
+- Increased onboarding complexity
+
+An engineering team may continuously pay this interest without explicitly recognizing it as a consequence of Technical Debt.
+
+A feature that should require two days may require five because engineers must navigate unnecessary complexity introduced by earlier decisions.
+
+The additional effort is a form of interest.
+
+### Compounding Interest: When Debt Creates More Debt
+
+One of the most dangerous characteristics of Technical Debt is its ability to generate additional debt.
+
+Imagine that an outdated dependency remains in a system. Over time, new components are implemented around its limitations. Temporary workarounds become permanent, architectural decisions accommodate its behavior, and additional dependencies are introduced.
+
+Eventually, upgrading the original dependency requires changes across multiple services, extensive regression testing, and potentially architectural redesign.
+
+The original problem has become significantly more expensive because the system has evolved around it.
+
+This resembles compounding interest.
+
+Unlike financial compound interest, however, Technical Debt does not follow a predictable mathematical growth rate. Its accumulation depends on system complexity, development activity, architectural coupling, and operational conditions.
+
+### Repayment Capacity: Engineering Resources Are Limited
+
+Every organization has a limited capacity to repay its financial obligations.
+
+Engineering organizations face a similar limitation.
+
+Their repayment capacity depends on:
+
+- Available engineering resources
+- Technical expertise
+- Knowledge of existing systems
+- Testing and validation capabilities
+- Architectural flexibility
+- Business priorities
+- Organizational willingness to invest in maintenance
+
+If the rate of Technical Debt accumulation consistently exceeds the organization's capacity to address it, the system becomes progressively more difficult to sustain.
+
+### Maturity and Unexpected Repayment
+
+Financial obligations frequently have predefined repayment schedules.
+
+Technical Debt does not necessarily provide that predictability.
+
+A team may postpone a dependency upgrade for months without experiencing any visible consequences.
+
+Then a newly discovered vulnerability, an unsupported platform, or a critical production incident may suddenly make remediation unavoidable.
+
+The organization is effectively forced to repay its debt at a time it did not choose.
+
+Often, this happens under significant operational pressure.
+
+### Technical Bankruptcy
+
+In extreme cases, accumulated Technical Debt can create a condition that resembles financial bankruptcy.
+
+This is not a formal engineering or legal classification, but a useful metaphor.
+
+An organization approaches Technical Bankruptcy when its engineering capacity becomes increasingly consumed by maintaining existing systems, resolving incidents, managing complexity, and addressing historical decisions.
+
+The ability to deliver new business value becomes severely constrained.
+
+At that point, incremental improvements may no longer be sufficient, and substantial modernization or architectural restructuring may become necessary.
+
+## 3. AI as an Engineering Credit Accelerator
+
+AI has fundamentally changed the economics of software development.
+
+Tasks that previously required hours or days can now be completed within minutes.
+
+This is a significant opportunity, but it also introduces an important distinction:
+
+Implementation speed is not equivalent to engineering productivity.
+
+If we increase the volume of generated software without proportionally increasing our ability to understand, validate, and maintain it, we may be accelerating the accumulation of Technical Debt.
+
+AI-driven development can contribute to debt through several mechanisms:
+
+- Generating unnecessary abstractions and dependencies
+- Introducing architectural inconsistencies
+- Duplicating existing functionality
+- Producing implementations without sufficient system context
+- Introducing security vulnerabilities
+- Creating tests that validate implementation details rather than requirements
+- Producing excessive amounts of code that are difficult to review
+- Introducing operational complexity
+- Generating documentation that does not accurately represent system behavior
+
+Organizational pressure can amplify these risks.
+
+As development becomes faster, expectations around delivery naturally increase. However, the capacity allocated to security validation, architectural reviews, testing, documentation, and maintenance may not increase at the same rate.
+
+This creates an imbalance between software production and engineering validation.
+
+The problem is not AI itself.
+
+AI can also help identify vulnerabilities, improve documentation, simplify implementations, automate testing, and reduce existing Technical Debt.
+
+The outcome depends on how effectively organizations integrate AI into their engineering processes.
+
+AI can increase both our borrowing capacity and our repayment capacity.
+
+Engineering maturity determines which one grows faster.
+
+## 4. The Illusion of Productivity
+
+One of the most important questions in AI-driven development is whether we are measuring genuine productivity or simply measuring implementation throughput.
+
+Generating thousands of lines of code is not necessarily productive.
+
+Completing more tickets is not necessarily productive.
+
+Increasing deployment frequency is not necessarily productive if the resulting changes introduce unacceptable operational risks.
+
+Consider an illustrative example.
+
+A feature previously required five days to implement. With AI assistance, the implementation takes only one day.
+
+At first glance, the organization has saved four engineering days.
+
+However, suppose insufficient validation results in additional maintenance, architectural adjustments, security remediation, and operational troubleshooting that collectively require six engineering days over the following months.
+
+The initial implementation was faster, but its lifecycle cost was higher.
+
+The organization recorded an immediate productivity gain while transferring additional engineering costs into the future.
+
+This is the illusion of productivity.
+
+A more meaningful assessment should consider the total lifecycle cost of a change, including implementation, validation, operation, maintenance, and eventual remediation.
+
+Productivity should be evaluated through sustainable value creation rather than the volume of software produced.
+
+## 5. Engineering Accountability in the Age of AI
+
+After years of working across different organizations, I have come to recognize that unmanaged Technical Debt is not only an organizational risk.
+
+It can also place engineers in difficult positions regarding professional responsibility and accountability.
+
+Technical decisions made under delivery pressure may create consequences that become visible months or years later.
+
+When those consequences emerge, the organization must understand why the original decisions were made, whether the risks were identified, and whether appropriate engineering controls were applied.
+
+As I have discussed in my previous articles, AI-driven development does not transfer engineering responsibility to AI.
+
+Engineers and teams remain accountable for the implementations they approve and introduce into their systems.
+
+Whether code is written manually or generated by an AI agent, the need for appropriate engineering validation remains.
+
+Depending on the criticality of the system, this may include:
+
+- Code Reviews
+- Risk Assessments
+- Threat Modeling
+- Penetration Testing
+- Dependency and Vulnerability Scanning
+- Architecture Reviews
+- Performance and Load Testing
+- Integration Testing
+- End-to-End Testing
+- Operational Readiness Reviews
+
+However, accountability should not be interpreted as placing the entire burden on individual engineers.
+
+Engineering leaders, architects, product owners, and organizational decision-makers also influence delivery expectations, resource allocation, risk acceptance, and Technical Debt management.
+
+A mature organization creates an environment in which engineers can identify and communicate risks without being penalized for raising legitimate concerns.
+
+Responsibility must be supported by authority, resources, and effective engineering governance.
+
+## 6. Not All Technical Debt Is Bad
+
+Borrowing money is not inherently a poor financial decision.
+
+Organizations frequently use credit to accelerate growth, invest in new opportunities, and achieve strategic objectives.
+
+Technical Debt can serve a similar purpose.
+
+There are situations where accepting a temporary engineering compromise is more valuable than delaying delivery until an ideal implementation is available.
+
+Examples include:
+
+- Validating a product hypothesis
+- Delivering a time-sensitive business capability
+- Responding to an urgent operational requirement
+- Avoiding premature optimization
+- Preventing unnecessary overengineering
+
+The important distinction is whether the debt is understood and deliberately accepted.
+
+### Intentional Technical Debt
+
+Intentional debt results from a conscious engineering decision supported by an understanding of the trade-offs, expected benefits, risks, and potential remediation costs.
+
+### Unintentional Technical Debt
+
+Unintentional debt emerges through insufficient knowledge, inadequate validation, poor engineering practices, uncontrolled complexity, or a lack of visibility.
+
+### Evolutionary Technical Debt
+
+Some debt emerges naturally as technologies, business requirements, operational environments, and architectural constraints evolve.
+
+An implementation that was appropriate several years ago may no longer satisfy the current requirements of the system.
+
+A mature engineering organization does not aim for zero Technical Debt.
+
+It aims to ensure that debt remains visible, understood, controlled, and aligned with business objectives.
+
+## 7. Establishing a Technical Debt Management Framework
+
+Technical Debt should be managed as a continuous engineering and organizational practice rather than an occasional cleanup initiative.
+
+A practical framework can be built around seven activities.
+
+### 7.1 Identification and Discovery
+
+The first step is establishing visibility.
+
+Organizations can identify Technical Debt through:
+
+- Static Analysis
+- Code Reviews
+- Architecture Reviews
+- Security Assessments
+- Dependency Scanning
+- Performance Profiling
+- Incident Postmortems
+- Operational Feedback
+- Developer Experience assessments
+
+Automated tools are valuable, but they cannot identify every form of Technical Debt.
+
+Architectural complexity, inappropriate abstractions, undocumented business assumptions, and organizational knowledge gaps frequently require human judgment.
+
+### 7.2 Maintain a Technical Debt Register
+
+Organizations should maintain a structured register of significant Technical Debt.
+
+Each entry should ideally include:
+
+- Description and root cause
+- Affected systems and components
+- Reason the debt was introduced
+- Business and operational impact
+- Security and reliability implications
+- Estimated remediation effort
+- Estimated ongoing cost
+- Ownership
+- Review date
+- Remediation triggers
+
+Intentional debt should be documented when the decision is made, potentially through an Architecture Decision Record (ADR).
+
+A Technical Debt Register should not become an administrative exercise. Its purpose is to support prioritization, accountability, and informed decision-making.
+
+### 7.3 Prioritize Based on Risk and Economics
+
+Not every debt deserves immediate remediation.
+
+Organizations should evaluate debt based on:
+
+- Business Impact
+- Security Risk
+- Operational Risk
+- Architectural Impact
+- Frequency of occurrence
+- Expected future cost
+- Remediation effort
+- Cost of delaying remediation
+
+A practical prioritization heuristic is to compare the expected benefits of remediation against its estimated cost.
+
+High-risk security and compliance issues should be handled according to their severity and applicable obligations rather than competing exclusively through financial prioritization.
+
+The objective is not to eliminate the largest number of Technical Debt items.
+
+It is to reduce the most consequential costs and risks.
+
+### 7.4 Allocate Repayment Capacity
+
+Technical Debt should not depend entirely on whether engineers have spare time.
+
+Organizations should explicitly allocate engineering capacity to maintenance, modernization, security, and refactoring.
+
+A starting allocation of 10–20% may be appropriate for some teams, but there is no universal percentage.
+
+The appropriate investment depends on system maturity, business priorities, accumulated debt, and operational risk.
+
+Teams facing substantial reliability or security challenges may require significantly more capacity.
+
+The essential principle is that debt repayment must be planned rather than treated as optional work.
+
+### 7.5 Establish Repayment Triggers
+
+Not every debt needs a fixed remediation deadline.
+
+Some debt can be managed through predefined conditions that trigger repayment.
+
+Examples include:
+
+- An approaching dependency end-of-life date
+- A security vulnerability exceeding an acceptable severity threshold
+- Performance exceeding an established latency budget
+- Maintenance costs becoming disproportionate
+- An upcoming architectural change
+- Repeated production incidents
+- A component becoming a bottleneck for feature development
+
+These triggers help organizations avoid indefinite postponement while maintaining flexibility.
+
+### 7.6 Prefer Continuous Refactoring
+
+Large-scale rewrites are expensive, risky, and frequently introduce new problems.
+
+Continuous Refactoring allows teams to improve systems incrementally while continuing to deliver business value.
+
+Whenever engineers modify an existing component, they should consider whether relevant Technical Debt can be reduced as part of the change.
+
+However, refactoring must remain focused and proportional.
+
+Unnecessary redesign can itself become a source of Technical Debt.
+
+### 7.7 Establish Quality Gates
+
+Engineering standards should be embedded directly into the development lifecycle.
+
+Effective Quality Gates may include:
+
+- Static Application Security Testing (SAST)
+- Dynamic Application Security Testing (DAST)
+- Software Composition Analysis (SCA)
+- Infrastructure-as-Code scanning
+- Secret detection
+- Automated code quality checks
+- Dependency management policies
+- Architecture conformance checks
+- Automated testing
+- Performance regression testing
+- CI/CD validation policies
+
+These mechanisms reduce the rate at which known categories of Technical Debt enter the system.
+
+Their effectiveness depends on meaningful configuration, appropriate thresholds, and regular evaluation.
+
+A Quality Gate that engineers routinely bypass is not an effective engineering control.
+
+## 8. Context Engineering, Harness Engineering, and AI Guardrails
+
+Organizations adopting AI-driven development should invest in the engineering environment surrounding their AI agents.
+
+Relying exclusively on prompts is insufficient for complex software systems.
+
+AI agents need access to structured and relevant engineering context.
+
+This can include:
+
+- Architecture guidelines
+- System boundaries
+- Coding standards
+- Approved design patterns
+- Approved dependencies
+- Security requirements
+- Testing strategies
+- Architecture Decision Records
+- Existing implementation references
+- Performance and reliability requirements
+- Operational constraints
+
+Context Engineering helps ensure that AI agents receive the information required to make appropriate implementation decisions.
+
+Harness Engineering provides the surrounding mechanisms through which AI agents operate, interact with tools, execute tests, receive feedback, and validate their work.
+
+Automated Guardrails enforce engineering constraints wherever practical.
+
+Together, these practices can help reduce the gap between software generation and software validation.
+
+A controlled AI development workflow might involve:
+
+1. Providing architectural and implementation context.
+2. Generating a proposed change within defined boundaries.
+3. Evaluating the change through automated engineering controls.
+4. Running relevant tests and security checks.
+5. Performing risk-based human review.
+6. Documenting accepted trade-offs and residual risks.
+7. Monitoring the behavior of the change after deployment.
+
+The objective is not to eliminate human involvement.
+
+It is to direct human engineering expertise toward the decisions, risks, and validations that matter most.
+
+## 9. Test Coverage Is Not the Same as Software Quality
+
+One particularly important risk in AI-driven development is the illusion of quality created by automatically generated tests.
+
+A system can have 90% Code Coverage and still fail to validate its most critical business scenarios.
+
+AI can generate large numbers of tests that execute code without meaningfully verifying requirements.
+
+Meaningful testing should validate behavior, failure conditions, integration boundaries, and real operational expectations.
+
+Organizations should evaluate whether their tests:
+
+- Validate business requirements
+- Cover meaningful failure scenarios
+- Verify service interactions
+- Validate critical user journeys
+- Enforce security boundaries
+- Detect performance regressions
+- Verify recovery and resilience mechanisms
+
+Techniques such as Mutation Testing, Contract Testing, Property-Based Testing, and risk-based testing can provide additional confidence beyond traditional Code Coverage metrics.
+
+Integration and End-to-End tests should be designed around meaningful system behavior rather than simply increasing the number of automated tests.
+
+The objective is not to maximize a percentage.
+
+It is to reduce uncertainty about the behavior of the system.
+
+## 10. Measuring Technical Debt and Its Consequences
+
+Financial debt can usually be represented by a monetary amount.
+
+Technical Debt is more difficult to quantify because its consequences span multiple dimensions.
+
+Organizations should monitor a combination of engineering, security, and operational indicators.
+
+### Engineering indicators
+
+- Lead Time for Changes
+- Code complexity and coupling
+- Build and deployment duration
+- Time spent on maintenance and rework
+- Dependency freshness
+- Developer onboarding time
+
+### Operational indicators
+
+- Change Failure Rate
+- Recovery Time
+- Incident frequency
+- Performance regressions
+- Service Level Objective violations
+- Operational toil
+
+### Security indicators
+
+- Vulnerability age
+- Unsupported dependencies
+- Security remediation time
+- Recurring security findings
+
+These metrics do not individually prove the existence of Technical Debt.
+
+However, their trends can help identify areas where accumulated complexity is affecting engineering effectiveness.
+
+Organizations should also monitor the relationship between debt creation and debt repayment.
+
+Useful questions include:
+
+- Are we introducing more significant debt than we are resolving?
+- Is maintenance consuming an increasing percentage of engineering capacity?
+- Are similar incidents repeatedly occurring?
+- Are previously simple changes becoming progressively more expensive?
+- Are engineers increasingly dependent on undocumented knowledge?
+- Are we reducing implementation time while increasing validation and maintenance costs?
+
+The most important question is not how many Technical Debt items exist.
+
+It is how much they are costing the organization and how much future risk they are introducing.
+
+## 11. Technical Debt Is Also a Business Risk
+
+Technical Debt is frequently treated as an internal engineering concern.
+
+However, its consequences extend directly into business performance.
+
+Accumulated debt can affect:
+
+- Time-to-Market
+- Operational expenditure
+- Customer experience
+- Product reliability
+- Regulatory compliance
+- Security exposure
+- Organizational agility
+- Employee retention
+- Long-term competitiveness
+
+This is why Technical Debt management should involve both engineering and business stakeholders.
+
+Engineers must be able to communicate technical problems in terms of business consequences.
+
+Instead of simply requesting time to refactor a component, an engineering team should explain how the existing implementation affects delivery speed, operational risk, maintenance costs, or future product capabilities.
+
+Similarly, business stakeholders should understand that postponing engineering work does not necessarily eliminate its cost.
+
+It may simply change when and how that cost is paid.
+
+Technical Debt is therefore not exclusively a technical decision.
+
+It is often a strategic allocation of present and future organizational resources.
+
+## 12. Prevention Is More Valuable Than Remediation
+
+The most effective Technical Debt strategy is not simply paying off existing debt.
+
+It is reducing the rate at which unnecessary debt is created.
+
+This requires:
+
+- Simplicity over unnecessary abstraction
+- Appropriate architecture rather than fashionable architecture
+- Clear engineering ownership
+- Continuous security validation
+- Meaningful testing
+- Effective documentation
+- Controlled dependency management
+- Regular architectural reviews
+- Strong engineering governance
+- Realistic delivery expectations
+
+In AI-driven development, simplicity becomes particularly important.
+
+When generating code is inexpensive, introducing additional abstractions, frameworks, services, and dependencies becomes easier than ever.
+
+However, every additional component introduces potential ownership, maintenance, security, and operational costs.
+
+Sometimes the most valuable engineering decision is not introducing a new component.
+
+It is recognizing that the system does not need one.
+
+The ability to eliminate unnecessary complexity may become one of the most valuable engineering skills in the age of AI.

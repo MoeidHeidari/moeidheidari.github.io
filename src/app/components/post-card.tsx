@@ -1,5 +1,4 @@
 import {
-  Button,
   Card,
   Flex,
   Heading,
@@ -21,12 +20,11 @@ type PostCardProps = {
 export function PostCard({ slug, title, summary, publishedAt, topics }: PostCardProps) {
   return (
     <Card.Root 
-      backgroundColor="transparent" 
       borderWidth="1px" 
       className="post-card"
     >
-      <Card.Body>
-        <Stack gap={3} h="full">
+      <Card.Body p={5}>
+        <Stack gap={4} h="full">
           <Flex justify="space-between" align="flex-start" gap={2}>
             <Text fontSize="xs" fontWeight="medium" style={{ color: 'var(--fg-muted)' }}>
               {formatDate(publishedAt)}
@@ -46,21 +44,16 @@ export function PostCard({ slug, title, summary, publishedAt, topics }: PostCard
             )}
           </Flex>
           <Stack gap={2} flex={1}>
-            <Heading size="sm" lineHeight="1.4">{title}</Heading>
+            <Heading as="h3" size="sm" lineHeight="1.45">
+              <Link href={`/blog/${slug}`} className="post-title">{title}</Link>
+            </Heading>
             <Text fontSize="sm" lineHeight="1.6" style={{ color: 'var(--fg-muted)' }}>
               {summary}
             </Text>
           </Stack>
-          <Button 
-            asChild 
-            size="sm" 
-            variant="outline"
-            style={{ alignSelf: "flex-start" }}
-          >
-            <Link href={`/blog/${slug}`}>
-              Read →
-            </Link>
-          </Button>
+          <Link href={`/blog/${slug}`} className="post-read" aria-label={`Read ${title}`}>
+            Read article <span aria-hidden="true">→</span>
+          </Link>
         </Stack>
       </Card.Body>
     </Card.Root>

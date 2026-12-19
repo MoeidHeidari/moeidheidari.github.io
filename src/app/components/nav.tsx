@@ -1,115 +1,66 @@
 "use client";
 
-import { Box, HStack, IconButton, Link, Stack } from "@chakra-ui/react";
+import { HStack, IconButton } from "@chakra-ui/react";
 import { useState } from "react";
-import { ColorModeButton } from "src/components/ui/color-mode";
+import { usePathname } from "next/navigation";
 import NextLink from "next/link";
 import { LuMenu, LuX } from "react-icons/lu";
+import { ColorModeButton } from "src/components/ui/color-mode";
 
-export const links = [
-  { name: "home", href: "/" },
-  { name: "blog", href: "/blog" },
-  { name: "publications", href: "/publications" },
-  { name: "mentorship", href: "/mentorship" },
-  { name: "opensource", href: "/opensource" },
+const links = [
+  { name: "Home", href: "/" },
+  { name: "Writing", href: "/blog" },
+  { name: "Publications", href: "/publications" },
+  { name: "Mentorship", href: "/mentorship" },
+  { name: "Open source", href: "/opensource" },
 ];
 
-const Navbar = () => {
+export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
-  const toggleMenu = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
+  const navigationLinks = links.map((link) => {
+    const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+    return (
+      <NextLink
+        key={link.href}
+        href={link.href}
+        className="nav-link"
+        aria-current={active ? "page" : undefined}
+        onClick={() => setIsMenuOpen(false)}
+      >
+        {link.name}
+      </NextLink>
+    );
+  });
 
   return (
-    <Box maxW="1200px" mx="auto" w="100%" px={{ base: 4, md: 8, lg: 12 }} py={{ base: 3, md: 4 }}>
-      <HStack w="full" justify="space-between" align="center" gap={3}>
-        <Link
-          asChild
-          display={{ base: "inline-flex", md: "none" }}
-          fontSize="sm"
-          fontWeight="medium"
-          style={{ color: "var(--fg)", textDecoration: "none" }}
-          _hover={{ textDecoration: "none" }}
-        >
-          <NextLink href="/" onClick={closeMenu}>moeid</NextLink>
-        </Link>
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="nav-row">
+        <NextLink href="/" className="nav-brand" onClick={() => setIsMenuOpen(false)}>
+          <span>Moeid Heidari</span>
+        </NextLink>
 
-        <HStack gap={{ base: 4, md: 8 }} align="center" display={{ base: "none", md: "flex" }}>
-          {links.map((link) => (
-            <Link
-              asChild
-              key={link.name}
-              fontWeight="light"
-              fontSize={{ base: "sm", md: "md" }}
-              style={{ color: "var(--fg)", textDecoration: "none" }}
-              _hover={{
-                fontWeight: "medium",
-                outline: "none",
-                boxShadow: "none",
-                textDecoration: "none",
-              }}
-              _focus={{ outline: "none", boxShadow: "none" }}
-              _focusVisible={{ outline: "none" }}
-            >
-              <NextLink href={link.href}>{link.name}</NextLink>
-            </Link>
-          ))}
-        </HStack>
+        <div className="nav-links">{navigationLinks}</div>
 
         <HStack gap={1}>
           <ColorModeButton />
           <IconButton
             display={{ base: "inline-flex", md: "none" }}
-            onClick={toggleMenu}
+            onClick={() => setIsMenuOpen((open) => !open)}
             variant="ghost"
             aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
             size="sm"
           >
             {isMenuOpen ? <LuX /> : <LuMenu />}
           </IconButton>
         </HStack>
-      </HStack>
-
-      <Box
-        display={{ base: isMenuOpen ? "block" : "none", md: "none" }}
-        mt={3}
-        borderWidth="1px"
-        borderRadius="md"
-        style={{
-          borderColor: "var(--border-color)",
-          backgroundColor: "var(--bg)",
-        }}
-      >
-        <Stack gap={1} p={2}>
-          {links.map((link) => (
-            <Link
-              asChild
-              key={`mobile-${link.name}`}
-              display="block"
-              px={3}
-              py={2}
-              borderRadius="sm"
-              fontSize="sm"
-              style={{ color: "var(--fg)", textDecoration: "none" }}
-              _hover={{
-                textDecoration: "none",
-                backgroundColor: "var(--card-hover-bg)",
-              }}
-              onClick={closeMenu}
-            >
-              <NextLink href={link.href}>{link.name}</NextLink>
-            </Link>
-          ))}
-        </Stack>
-      </Box>
-    </Box>
+      </div>
+      <div id="mobile-navigation" className="mobile-nav" data-open={isMenuOpen}>
+        {navigationLinks}
+      </div>
+    </nav>
   );
-};
-
-export default Navbar;
-
+}

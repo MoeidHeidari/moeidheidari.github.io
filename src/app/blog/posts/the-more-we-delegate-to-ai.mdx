@@ -1,0 +1,504 @@
+---
+title: 'The More We Delegate to AI, the More We Need to Stay in Control.'
+publishedAt: '2026-11-15'
+summary: 'A case for independent oversight in AI-assisted software development.'
+topics: 'AI, Software Engineering, Security'
+---
+
+Originally published on [ITNEXT](https://itnext.io/the-more-we-delegate-to-ai-the-more-we-need-to-stay-in-control-c141aa51e963).
+
+*A case for independent oversight in AI-assisted software development*
+
+![](https://cdn-images-1.medium.com/max/1024/1*UYiKi_Re0pG2kYrtF0rNxA.png)
+
+Today, an AI agent can explore a codebase, understand existing implementations, create new features, refactor components, introduce dependencies, and modify multiple files in seconds. Tasks that previously required hours of manual development can now be completed in a fraction of the time.
+
+But there is an important question that deserves more attention:
+
+**While an AI agent is developing your software, who is making sure it follows your engineering standards?**
+
+Not whether the code compiles. Not whether the tests pass. Not whether the agent believes it has completed the task successfully.
+
+Whether the changes actually respect the rules, architecture, and decisions that define your project.
+
+## Generating Code Is Not the Same as Maintaining Engineering Standards
+
+AI agents are increasingly capable of writing functional code. However, functional code does not automatically mean maintainable, consistent, or architecturally correct code.
+
+Consider a few situations:
+
+- An agent introduces a new dependency when the project explicitly avoids additional dependencies.
+- A simple implementation grows into a function that exceeds your team’s complexity or size limits.
+- A new component violates an architectural boundary between application layers.
+- Existing conventions are ignored during an otherwise successful refactoring.
+- A change introduces patterns that your team has deliberately decided not to use.
+
+These are not necessarily failures of the AI model. They are consequences of giving an autonomous system the ability to make changes without having an independent mechanism continuously checking those changes against the project’s expectations.
+
+The more responsibility we delegate to agents, the more important independent verification becomes.
+
+## The Problem With Asking the Agent to Verify Itself
+
+Most AI development workflows rely heavily on the agent’s own reasoning to review its implementation.
+
+The agent writes the code, evaluates its changes, and reports whether everything looks correct.
+
+This is useful, but it creates an interesting problem: the same system responsible for producing a change is also responsible for evaluating that change.
+
+An agent might overlook a violation, misunderstand an architectural constraint, or simply prioritize completing the requested task over preserving an existing engineering decision.
+
+This is not fundamentally different from software development without AI. We already know that testing, static analysis, code review, and CI pipelines exist because developers should not be the only people responsible for verifying their own work.
+
+AI-assisted development deserves the same separation of responsibilities.
+
+**The agent should focus on building. An independent mechanism should focus on observing and verifying.**
+
+## Monitoring Should Happen While Development Is Happening
+
+Traditionally, many engineering violations are discovered after implementation.
+
+A developer opens a pull request. CI runs. Static analysis reports problems. A reviewer notices an architectural inconsistency.
+
+By that point, the changes have already been made.
+
+With AI agents, there is an opportunity to approach this differently.
+
+Instead of waiting until the end of a development task, we can continuously observe the changes as they happen.
+
+Imagine having a separate process that:
+
+- Watches files as an AI agent modifies them.
+- Evaluates changes against rules defined by your engineering team.
+- Identifies violations as soon as they appear.
+- Reports the exact location and reason for each violation.
+- Provides visibility into what is changing and how those changes affect the project’s standards.
+
+The important distinction is that this process does not need to participate in code generation.
+
+It does not need to control the agent or modify the source code. It simply observes, evaluates, and reports.
+
+This creates a separation between the system making changes and the system verifying them.
+
+## This Is Where Guardrail Comes In
+
+We started building Guardrail around this exact idea.
+
+Guardrail is a free and open-source command-line tool designed to independently monitor code changes and evaluate them against rules defined by the project.
+
+![](https://cdn-images-1.medium.com/max/1024/1*cLHaiWAgq8-geX6_33d3uA.png)
+
+You define the rules. Guardrail watches the changes.
+
+Rather than relying on an AI agent to remember every engineering decision, Guardrail provides an independent layer of verification.
+
+The rules are configurable and belong to the project. They can describe the standards, constraints, and architectural expectations that matter to your engineering team.
+
+Guardrail runs directly in your terminal, supports macOS, Linux, and Windows, and does not require integration with a particular AI model or coding assistant.
+
+## Real-World Examples: Defining Rules and Catching Violations
+
+Here are some real-world examples demonstrating how Guardrail works, how we define rules, and how it detects violations while an AI agent is actively developing your application.
+
+Guardrail uses YAML to define rule sets and JavaScript to implement more advanced validation logic. This combination allows engineering teams to define simple text-based policies as well as sophisticated syntax-aware rules.
+
+Rules are stored under the project’s .guard/ directory. Each rule set can target specific files and languages, and JavaScript functions can inspect source code through Guardrail's read-only analysis API.
+
+The community rule packs provide reusable starting points. They are opt-in, meaning teams can review, select, and adapt the rules they actually need rather than inheriting a predefined set of engineering policies.
+
+Let’s look at some practical examples from the Guardrail rule packs.
+
+## 1. No Debug Output in Production Code
+
+One common engineering standard is preventing debugging statements from making their way into production code.
+
+For example, a Go team might prohibit fmt.Println and fmt.Printf, while a TypeScript team might prohibit console.log, console.debug, and console.trace.
+
+We define the rule set in YAML:
+
+```yaml
+version: 1
+include: ["**/*.go"]
+rules:
+  - id: no-debug-output
+    type: javascript
+    description: Reject syntax-level calls to debug-output APIs and debugger statements.
+    file: .guard/functions/source-policy/no-debug-output.js
+```
+
+The actual validation logic lives in a reusable JavaScript function:
+
+```js
+(path, change) => {
+  const prohibited = {
+    Go: ["fmt.Println", "fmt.Printf", "fmt.Print", "print", "println"],
+    JavaScript: ["console.log", "console.debug", "console.trace"],
+    TypeScript: ["console.log", "console.debug", "console.trace"],
+    TSX: ["console.log", "console.debug", "console.trace"],
+    Python: ["print", "breakpoint", "pdb.set_trace"],
+    Rust: ["println", "print", "eprintln", "eprint", "dbg"],
+  };
+return change.calls().filter(call =>
+    call.isDebugger || (call.target && prohibited[change.language].includes(call.target.spelling)))
+    .map(call => call.finding(
+      `Replace ${call.target ? call.target.spelling : "debugger"} with the project's explicit logging/output abstraction.`));
+}
+```
+
+Now imagine an AI agent introduces the following code:
+
+```go
+func processOrder(order Order) {
+    fmt.Println("Processing order:", order.ID)
+    process(order)
+}
+```
+
+Guardrail identifies the actual function call and reports a violation at its source location.
+
+Importantly, it doesn’t simply search for matching text. A string containing fmt.Println or a comment mentioning it is not treated as an actual function call.
+
+This is the difference between text matching and syntax-aware analysis.
+
+The same validation implementation supports multiple programming languages. The YAML configuration determines which files are evaluated.
+
+## 2. Enforce Function Complexity Budgets
+
+Another example is controlling function size and complexity.
+
+A team might establish limits to prevent functions from becoming difficult to understand and maintain.
+
+Our community complexity rule pack defines three configurable budgets:
+
+- Maximum 60 lines per function.
+- Maximum 5 parameters.
+- Maximum nesting depth of 3.
+
+The YAML configuration references the shared implementation:
+
+```yaml
+version: 1
+include: ["**/*.go"]
+rules:
+  - id: function-budgets
+    type: javascript
+    description: Limit function line spans, parameter counts, and syntactic control-flow nesting.
+    file: .guard/functions/complexity/function-budgets.js
+```
+
+The JavaScript implementation evaluates the actual function structures:
+
+```js
+(path, change) => {
+  const limits = { lines: 60, parameters: 5, nesting: 3 };
+if (Object.values(limits).some(limit => !Number.isInteger(limit) || limit < 1)) {
+    throw new Error("Function budgets must be positive integers");
+  }
+  return change.functions().filter(fn => fn.body).flatMap(fn => {
+    const exceeded = [];
+    if (fn.metrics.lineCount > limits.lines)
+      exceeded.push(`${fn.metrics.lineCount} lines (maximum ${limits.lines})`);
+    if (fn.metrics.parameterCount > limits.parameters)
+      exceeded.push(`${fn.metrics.parameterCount} parameters (maximum ${limits.parameters})`);
+    if (fn.metrics.nestingDepth > limits.nesting)
+      exceeded.push(`nesting ${fn.metrics.nestingDepth} (maximum ${limits.nesting})`);
+    return exceeded.length ? [fn.finding(`Split this function: ${exceeded.join(", ")}.`)] : [];
+  });
+}
+```
+
+Consider an AI agent implementing a new feature and generating a function with 75 lines, seven parameters, and four levels of nested control flow.
+
+Guardrail detects the exceeded budgets and reports the function’s location together with the reasons it violates the policy.
+
+These thresholds are not hardcoded restrictions in Guardrail itself. They are engineering policies that teams can adapt to their own standards.
+
+The metrics are syntax-based measurements, not cyclomatic complexity calculations. This makes the rules predictable and transparent.
+
+## 3. Protect Architectural Boundaries
+
+This is particularly interesting for teams using Clean Architecture, Hexagonal Architecture, or other layered architectural approaches.
+
+Imagine a project where domain and core layers must remain independent of infrastructure implementations.
+
+A developer might establish a rule that files under domain/ or core/ must not import modules containing infrastructure, adapters, or transport path segments.
+
+The rule set is straightforward:
+
+```yaml
+version: 1
+include: ["**/*.go"]
+rules:
+  - id: no-infrastructure-imports
+    type: javascript
+    description: Keep domain/core files independent of infrastructure-named imports.
+    file: .guard/functions/architecture/no-infrastructure-imports.js
+```
+
+The JavaScript implementation checks the file path and actual import declarations:
+
+```js
+(path, change) => {
+  change.require("imports");
+const domainPath = /(^|\/)(domain|core)\//;
+  const forbidden = /(^|[/.:\s])(infrastructure|adapters|transport)([/.:\s]|$)/;
+  if (!domainPath.test(path.replace(/\\/g, "/"))) return [];
+  return change.imports().filter(entry => {
+    if (!entry.sourceNode) return false;
+    let source = entry.source;
+    if (change.language === "Rust") {
+      const parts = [];
+      const pending = [entry.sourceNode.rawNode];
+      while (pending.length) {
+        const node = pending.pop();
+        if (["identifier", "crate", "self", "super"].includes(node.type)) {
+          parts.push(change.ast.text(node));
+        } else if (!node.type.includes("comment")) {
+          pending.push(...change.ast.children(node));
+        }
+      }
+      source = parts.join("::");
+    }
+    return forbidden.test(source);
+  }).map(entry => entry.sourceNode.finding(
+    "Domain/core code must not import infrastructure, adapters, or transport."));
+}
+```
+
+Consider an AI agent generating the following code inside a domain package:
+
+```go
+package domain
+import "app/infrastructure/database"
+type UserService struct {
+    Database Database
+}
+```
+
+Guardrail identifies the prohibited import and reports the location of the violation.
+
+A corresponding domain import would be allowed:
+
+```go
+package domain
+import "app/domain/model"
+```
+
+This is useful because architectural decisions are often documented in development guidelines but are not necessarily enforced during implementation.
+
+An important distinction is that this rule evaluates import spellings and architectural path conventions. It does not resolve module aliases, transitive dependencies, or construct a complete dependency graph.
+
+## 4. Enforce a No-Comments Policy
+
+Sometimes a team has very specific requirements about how source code should be documented.
+
+For example, a project might prohibit ordinary implementation comments while preserving public API documentation and compiler directives.
+
+Guardrail includes a reusable no-comments rule set for this purpose.
+
+```yaml
+version: 1
+include: ["**/*.go"]
+rules:
+  - id: no-comments
+    type: javascript
+    description: Reject ordinary comments while preserving public documentation and compiler/tool directives.
+    file: .guard/functions/source-policy/no-comments.js
+```
+
+The validation implementation is surprisingly simple:
+
+```js
+(path, change) => change.comments()
+  .filter(comment => !comment.isDocumentation && !comment.isDirective)
+  .map(comment => comment.finding(
+    "Remove ordinary comments; keep only documentation and recognized compiler/tool directives."
+  ))
+```
+
+Consider an AI agent generating:
+
+```go
+func calculateTotal(items []Item) float64 {
+    // Calculate the total price
+    total := 0.0
+for _, item := range items {
+        total += item.Price
+    }
+    return total
+}
+```
+
+If the project prohibits ordinary comments, Guardrail identifies the comment as a violation.
+
+However, documentation comments and recognized compiler or tooling directives are treated differently.
+
+This is another example of how syntax-aware analysis provides more control than simply matching comment delimiters in source code.
+
+## 5. Enforce Repository Hygiene
+
+Not every engineering policy requires parsing programming language syntax.
+
+Some rules are about maintaining the integrity of the repository itself.
+
+For example, Guardrail’s repository hygiene pack includes rules for:
+
+- Detecting unresolved Git conflict markers.
+- Rejecting trailing whitespace.
+- Requiring a final newline in nonempty files.
+
+These rules are implemented as JavaScript functions referenced from YAML.
+
+Consider the conflict-marker rule:
+
+```js
+(path, change) => {
+  const content = change.content;
+  const findings = [];
+  const lines = content.split(/\r?\n/);
+for (let index = 0; index < lines.length; index++) {
+    if (/^(?:<{7}(?: .*)?|={7}|>{7}(?: .*)?|\|{7}(?: .*)?)$/.test(lines[index])) {
+      findings.push({
+        line: index + 1,
+        column: 1,
+        message: "Resolve this merge-conflict marker.",
+      });
+    }
+  }
+  return findings;
+}
+```
+
+Imagine an AI agent modifies a text file and accidentally leaves:
+
+```text
+<<<<<<< HEAD
+current configuration
+=======
+agent generated configuration
+>>>>>>> feature-branch
+```
+
+Guardrail identifies the unresolved conflict markers and reports their exact locations.
+
+The same rule pack also detects trailing spaces and missing final newlines.
+
+These might look like small issues, but they demonstrate how engineering standards can cover much more than application logic.
+
+The community hygiene pack initially targets text files. Teams can adapt its YAML file patterns to the files they want to evaluate.
+
+## What Makes These Rules Different?
+
+The important part is that Guardrail doesn’t prescribe one universal set of engineering standards.
+
+The examples above are reusable community rule packs. Teams can review them, copy the ones they need into their own .guard/ directory, and adapt their implementation.
+
+There are two important mechanisms behind this.
+
+**YAML rule definitions**
+
+YAML determines which rules are active, which files they apply to, and which validation implementation should be executed.
+
+For example, include determines the source files being evaluated, while type: javascript specifies that the validation logic is implemented in JavaScript.
+
+**JavaScript validation functions**
+
+JavaScript provides the flexibility to inspect file contents, function metrics, imports, comments, function calls, and even raw Tree-sitter syntax nodes through a read-only API.
+
+The functions receive a complete saved-file snapshot rather than an edit diff. This means the same validation logic can be used during live monitoring and one-shot checks.
+
+This makes it possible to implement rules that go beyond conventional text matching.
+
+And because these rules are independent of the AI agent, they remain applicable regardless of which coding assistant or model is modifying the project.
+
+The community rule packs are available in the repository:
+
+[https://github.com/MoeidHeidari/guardrail/tree/main/rulepacks](https://github.com/MoeidHeidari/guardrail/tree/main/rulepacks)
+
+They are opt-in examples, not automatically enabled policies. You review and adopt the standards that make sense for your project.
+
+## Seeing the Violations While the Agent Works
+
+Now imagine running Guardrail alongside your preferred AI coding agent.
+
+```bash
+guardrail watch
+```
+
+Guardrail starts monitoring the selected project and evaluates its configured rules.
+
+As the agent modifies files, Guardrail observes filesystem changes and re-evaluates the affected files against the active rules.
+
+Whether changes are made by an AI agent, a developer, or another development tool, the same independent validation applies.
+
+You can navigate the terminal workspace to inspect:
+
+- Files being added and modified.
+- Live development activity.
+- Active engineering rules.
+- Detected violations and their severity.
+- The exact file and source location of each finding.
+- The explanation provided by the rule.
+
+When the agent corrects a violation, Guardrail re-evaluates the updated file and refreshes the findings.
+
+You can also run a non-interactive check:
+
+```bash
+guardrail check
+```
+
+Or produce a machine-readable report:
+
+```bash
+guardrail check --format json
+```
+
+This makes the same rule engine useful beyond live development.
+
+The objective is not to prevent AI agents from making changes. It is to make those changes observable and continuously evaluate them against engineering standards.
+
+## Your Engineering Rules Should Not Depend on the AI Model
+
+One aspect we consider particularly important is where engineering rules live.
+
+They should not have to exist exclusively inside an AI agent’s system prompt or context window.
+
+They should not disappear when you switch models, agents, or development tools.
+
+Your engineering standards belong to your project, and you should be able to manage and version them independently.
+
+This also creates an interesting possibility: rules can live alongside the source code or in a separate repository, allowing teams to manage engineering policies independently from application development.
+
+The verification layer should not be tied to a particular AI provider or coding assistant.
+
+The rules should remain consistent regardless of which agent is doing the work.
+
+## The Future of AI-Assisted Development Needs Independent Verification
+
+AI agents will continue to become more capable. They will write more code, perform larger refactoring operations, and take on increasingly complex development tasks.
+
+But increased autonomy should not mean reduced engineering control.
+
+If anything, the opposite should be true.
+
+The more changes we delegate to autonomous systems, the more important it becomes to have independent mechanisms that continuously observe and verify those changes.
+
+We should not have to choose between development speed and engineering discipline.
+
+We need both.
+
+That is the idea behind Guardrail.
+
+**You define the standards. Your agents build. Guardrail independently watches the changes.**
+
+Build faster. Stay in control.
+
+**Explore Guardrail**
+
+GitHub: [https://github.com/MoeidHeidari/guardrail](https://github.com/MoeidHeidari/guardrail)
+
+Free and open source.
+
+Available for macOS, Linux, and Windows.
+
+Contributions, feedback, and discussions are welcome.

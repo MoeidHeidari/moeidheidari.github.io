@@ -57,8 +57,8 @@ export async function generateMetadata({ params } : { params: any }) {
 export default async function Blog({ params }: { params: any }) {
   const {slug} = await params;
   const allPosts = getBlogPosts().sort((a, b) =>
-    new Date(b.pushedAt ?? b.metadata.publishedAt).getTime() -
-    new Date(a.pushedAt ?? a.metadata.publishedAt).getTime()
+    new Date(b.metadata.publishedAt).getTime() -
+    new Date(a.metadata.publishedAt).getTime()
   )
   let post = allPosts.find((post) => post.slug === slug)
 
@@ -107,7 +107,7 @@ export default async function Blog({ params }: { params: any }) {
           {post.metadata.title}
         </h1>
       </div>
-      <div className="flex justify-between items-center mb-8 text-sm">
+      <div className="flex flex-wrap items-center gap-3 mb-8 text-sm">
         <p style={{ fontSize: '0.875rem', color: 'var(--fg-muted)' }}>
           {formatDate(post.metadata.publishedAt)}
         </p>

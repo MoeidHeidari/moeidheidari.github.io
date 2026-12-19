@@ -11,16 +11,18 @@ import { Box, Flex } from '@chakra-ui/react'
 import Navbar from './components/nav'
 import React from 'react'
 
+const description = 'Platform engineering, cloud-native infrastructure, distributed systems, AI, open source, and mentorship by Moeid Heidari.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: 'Moeid Heidari',
     template: '%s | Moeid Heidari',
   },
-  description: 'Cloud engineer portfolio, publications, and articles by Moeid Heidari.',
+  description,
   openGraph: {
     title: 'Moeid Heidari',
-    description: 'Cloud engineer portfolio, publications, and articles by Moeid Heidari.',
+    description,
     url: baseUrl,
     siteName: 'Moeid Heidari',
     locale: 'en_US',
@@ -69,36 +71,38 @@ export default function RootLayout({
       </head>
       <body style={{ backgroundColor: 'var(--bg)', color: 'var(--fg)' }}>
         <Provider>
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Flex
             as="header"
-            position="fixed"
+            position="sticky"
             top="0"
             w="100%"
             zIndex="sticky"
-            style={{ backgroundColor: 'var(--nav-bg)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' } as React.CSSProperties}
+            className="site-header"
+            style={{ backgroundColor: 'var(--nav-bg)' }}
           >
             <Navbar />
           </Flex>
-          <main>
+          <main id="main-content">
             <Box
               maxW="1200px"
               mx="auto"
-              pt={{ base: '84px', md: '96px' }}
+              pt={{ base: 6, md: 10 }}
               px={{ base: 4, md: 8, lg: 12 }}
             >
               {children}
             </Box>
-            <Box
-              maxW="1200px"
-              mx="auto"
-              pb={{ base: 8, md: 10 }}
-              px={{ base: 4, md: 8, lg: 12 }}
-            >
-              <Footer />
-            </Box>
+          </main>
+          <Box
+            maxW="1200px"
+            mx="auto"
+            pb={{ base: 8, md: 10 }}
+            px={{ base: 4, md: 8, lg: 12 }}
+          >
+            <Footer />
+          </Box>
           <Analytics />
           <SpeedInsights />
-        </main>
         </Provider>
       </body>
     </html>

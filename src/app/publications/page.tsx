@@ -39,17 +39,22 @@ const profileLinks = [
   { label: "DBLP", href: "https://dblp.org/pid/330/7582" },
   { label: "IEEE Author", href: "https://ieeexplore.ieee.org/author/37088436459" },
   { label: "ResearchGate", href: "https://www.researchgate.net/profile/Sayed-Moeid-Heidari" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/moeidheidari/recent-activity/articles/" },
+  { label: "Medium", href: "https://medium.com/@S.MoeidHeidari" },
 ];
 
 const scientificPublications = publicationsData as ScientificPublication[];
-const externalArticles = externalArticlesData as ExternalArticle[];
+const externalArticles = [...(externalArticlesData as ExternalArticle[])].sort(
+  (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+);
 
 export default function PublicationsPage() {
   return (
     <section>
       <Stack gap={{ base: 6, md: 8 }}>
         <Box>
-          <Heading size={{ base: "2xl", md: "3xl" }} mb={3}>
+          <Text className="section-eyebrow" mb={2}>Research & ideas</Text>
+          <Heading as="h1" size={{ base: "2xl", md: "3xl" }} mb={3}>
             Publications & Writing
           </Heading>
           <Text fontSize={{ base: "md", md: "lg" }} style={{ color: "var(--fg-muted)" }}>
@@ -83,6 +88,7 @@ export default function PublicationsPage() {
             {scientificPublications.map((paper) => (
               <Card.Root
                 key={`${paper.title}-${paper.year}`}
+                className="surface-card"
                 backgroundColor="transparent"
                 borderWidth="1px"
                 style={{ borderColor: "var(--border-color)" }}
@@ -138,6 +144,7 @@ export default function PublicationsPage() {
             {externalArticles.map((article, index) => (
               <Card.Root
                 key={`${article.url}-${article.publishedAt}-${index}`}
+                className="surface-card"
                 backgroundColor="transparent"
                 borderWidth="1px"
                 style={{ borderColor: "var(--border-color)" }}

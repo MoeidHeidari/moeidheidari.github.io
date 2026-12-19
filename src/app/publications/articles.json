@@ -1,5 +1,89 @@
 [
   {
+    "title": "Technical Debt in the Age of AI: The Hidden Cost of Moving Faster",
+    "platform": "LinkedIn",
+    "publishedAt": "Dec 19, 2026",
+    "url": "https://www.linkedin.com/pulse/technical-debt-age-ai-hidden-cost-moving-faster-moeid-heidari-j5l1f",
+    "summary": "Managing technical debt, engineering accountability, and sustainable development in the age of AI."
+  },
+  {
+    "title": "Will AI Replace Engineers or Turn Them Into the Next Generation of Managers?",
+    "platform": "LinkedIn",
+    "publishedAt": "Dec 16, 2026",
+    "url": "https://www.linkedin.com/pulse/ai-replace-engineers-turn-them-next-generation-managers-moeid-heidari-acyff",
+    "summary": "How AI agents may reshape engineering roles, technical judgment, and accountability."
+  },
+  {
+    "title": "Complexity Is Easy. Simplicity Takes Engineering.",
+    "platform": "LinkedIn",
+    "publishedAt": "Nov 6, 2026",
+    "url": "https://www.linkedin.com/pulse/complexity-easy-simplicity-takes-engineering-moeid-heidari-lfgme",
+    "summary": "Why engineering judgment and simplicity matter as AI makes implementation faster."
+  },
+  {
+    "title": "The Story Behind Crossview",
+    "platform": "LinkedIn",
+    "publishedAt": "Oct 29, 2026",
+    "url": "https://www.linkedin.com/pulse/story-behind-crossview-moeid-heidari-sccce",
+    "summary": "How a community need for Crossplane visibility grew into an open-source project."
+  },
+  {
+    "title": "The AI Sandbox: Why Secure Code Starts With Containment",
+    "platform": "LinkedIn",
+    "publishedAt": "Oct 28, 2026",
+    "url": "https://www.linkedin.com/pulse/ai-sandbox-why-secure-code-starts-containment-moeid-heidari-aoxde",
+    "summary": "Isolation, least privilege, and independent verification for AI-assisted development."
+  },
+  {
+    "title": "Production-Ready Docker Compose Collection with kikplate",
+    "platform": "Medium",
+    "publishedAt": "Jul 16, 2026",
+    "url": "https://itnext.io/production-ready-docker-compose-collection-with-kikplate-2b110a287370",
+    "summary": "A curated collection of parameterized Docker Compose plates for generating production-ready infrastructure stacks with kikplate."
+  },
+  {
+    "title": "What If Your Project Starter Knew Exactly What You Needed",
+    "platform": "Medium",
+    "publishedAt": "Jun 27, 2026",
+    "url": "https://itnext.io/what-if-your-project-starter-knew-exactly-what-you-needed-27619f6327af",
+    "summary": "How Kikplate's composition model rethinks project starters as living, schema-driven templates instead of copied snapshots."
+  },
+  {
+    "title": "Introducing kik generate: schema driven plates on Kikplate",
+    "platform": "Medium",
+    "publishedAt": "Jun 21, 2026",
+    "url": "https://itnext.io/introducing-kik-generate-schema-driven-plates-on-kikplate-ba136fac44fc",
+    "summary": "Walkthrough of Kikplate's generate workflow: typed plate schemas, template rendering, and migration from kikplate.yaml to plate.yaml."
+  },
+  {
+    "title": "Stop letting AI think for you. Start letting it teach you.",
+    "platform": "Medium",
+    "publishedAt": "Jun 9, 2026",
+    "url": "https://itnext.io/stop-letting-ai-think-for-you-start-letting-it-teach-you-e1e029e56b4d",
+    "summary": "A four-phase system for using AI to learn deeply: Socratic study, structured notes, deliberate building, and retention."
+  },
+  {
+    "title": "Terminal Driven Project Scaffolding with Kikplate",
+    "platform": "Medium",
+    "publishedAt": "May 15, 2026",
+    "url": "https://itnext.io/terminal-driven-project-scaffolding-with-kikplate-695735d0604b",
+    "summary": "Using the Kikplate CLI to discover, inspect, scaffold, and manage project templates directly from the terminal."
+  },
+  {
+    "title": "Kikplate: The Easiest Way to Start with Production-Ready Boilerplates",
+    "platform": "Medium",
+    "publishedAt": "Apr 26, 2026",
+    "url": "https://itnext.io/kikplate-the-easiest-way-to-start-with-production-ready-boilerplates-9ddd5ebe98c9",
+    "summary": "Introducing Kikplate, a community-driven registry for discoverable, structured, and trustworthy starter templates."
+  },
+  {
+    "title": "Unlocking the Power of Crossplane: How Crossview Became the Essential Dashboard for Modern Infrastructure Teams",
+    "platform": "Medium",
+    "publishedAt": "Apr 8, 2026",
+    "url": "https://itnext.io/unlocking-the-power-of-crossplane-how-crossview-became-the-essential-dashboard-for-modern-b2b873a8fe77",
+    "summary": "The story behind Crossview and how it became a Crossplane-native dashboard for visualizing and managing control plane resources."
+  },
+  {
     "title": "Mastering Crossview Deployment: Securing Your Crossplane Dashboard in an Enterprise Kubernetes Environment",
     "platform": "Medium",
     "publishedAt": "Feb 17, 2026",
@@ -75,6 +159,13 @@
     "publishedAt": "June 27, 2022",
     "url": "https://www.linkedin.com/pulse/how-make-cli-application-go-moeid-heidari/",
     "note": "LinkedIn may require sign-in to view full article content."
+  },
+  {
+    "title": "Auto Provisioning NFS as a Persistent Volume in Kubernetes using Storage Classes, Ansible, and Terraform",
+    "platform": "Medium",
+    "publishedAt": "Jul 19, 2023",
+    "url": "https://medium.com/@moeid_72300/auto-provisioning-nfs-as-a-persistent-volume-in-kubernetes-using-storage-classes-ansible-and-80ac3e2e463",
+    "summary": "A guide to provisioning Kubernetes storage with NFS, Ansible, Terraform, and Helm."
   },
   {
     "title": "Elevate Your Golang Tests with Database Mocking: A Step-by-Step Guide",

@@ -20,7 +20,6 @@ type LatestsProps = {
       publishedAt: string;
       summary: string;
     };
-    pushedAt?: string;
     topics?: string[];
   }[];
   pageSize?: number;
@@ -32,8 +31,8 @@ export function Latests({ posts, pageSize = 4 }: LatestsProps) {
   const allBlogs = useMemo(
     () =>
       posts.slice().sort((a, b) => {
-        const left = new Date(a.pushedAt ?? a.metadata.publishedAt).getTime();
-        const right = new Date(b.pushedAt ?? b.metadata.publishedAt).getTime();
+        const left = new Date(a.metadata.publishedAt).getTime();
+        const right = new Date(b.metadata.publishedAt).getTime();
         return right - left;
       }),
     [posts]
@@ -45,16 +44,22 @@ export function Latests({ posts, pageSize = 4 }: LatestsProps) {
   const paginatedPosts = allBlogs.slice(startIndex, startIndex + pageSize);
 
   return (
-    <Stack width="full" gap={4} py={{ base: 4, md: 6 }}>
-      <Heading size="md">Latest posts</Heading>
-      <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={3}>
+    <Stack width="full" gap={5} py={{ base: 8, md: 12 }}>
+      <Flex justify="space-between" align="end" gap={4} wrap="wrap">
+        <div>
+          <Text className="section-eyebrow" mb={2}>Notes & ideas</Text>
+          <Heading as="h2" size="lg">Latest writing</Heading>
+        </div>
+        <Link href="/blog" className="section-link">All articles <span aria-hidden="true">→</span></Link>
+      </Flex>
+      <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} gap={4}>
         {paginatedPosts.map((post) => (
           <PostCard
             key={post.slug}
             slug={post.slug}
             title={post.metadata.title}
             summary={post.metadata.summary}
-            publishedAt={post.pushedAt ?? post.metadata.publishedAt}
+            publishedAt={post.metadata.publishedAt}
             topics={post.topics}
           />
         ))}

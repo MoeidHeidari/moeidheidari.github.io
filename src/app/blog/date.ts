@@ -1,7 +1,7 @@
 export function formatDate(date: string, includeRelative = false) {
   let currentDate = new Date()
   if (!date.includes('T')) {
-    date = `${date}T00:00:00`
+    date = `${date}T00:00:00Z`
   }
   let targetDate = new Date(date)
 
